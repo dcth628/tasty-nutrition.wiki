@@ -247,7 +247,7 @@ user's information.
 
 ## Ingredients
 
-## Get all ingredients
+### Get all ingredients
 
 Return all ingredients
 
