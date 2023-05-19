@@ -981,6 +981,7 @@ Create and return a new image for a recipe specified by id.
       "imageId": 1,
     }
     ```
+## Cookbook
 
 ### Get all cookbooks owned by the Current User
 
