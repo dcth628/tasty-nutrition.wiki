@@ -981,3 +981,596 @@ Create and return a new image for a recipe specified by id.
       "imageId": 1,
     }
     ```
+
+### Get all cookbooks owned by the Current User
+
+Returns all the cookbooks owned (created) by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/cookbooks/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "Cookbooks": [
+        {
+          "id": 1,
+          "ownerId": 1,
+          "recipeId": 1,
+          "name": "Beef",
+          "userId": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "Recipes": [
+          {
+            "id": 1,
+            "name": "roasted beef",
+            "description": "delicious roasted beef",
+            "instructions": "prepare beef ........ etc",
+            "ingredientId": [2],
+            "type": "High Protein",
+            "serving": 2,
+            "cooktime": 50,
+            "userId" : 1,
+            "createdAt": "2023-05-19 20:39:36",
+            "updatedAt": "2023-05-19 20:39:36",
+          }
+        ]
+       "User": {
+          "id": 1,
+          "firstName": "John",
+          "lastName": "Smith"
+       },
+    }
+    ```
+
+### Get details of a Spot from an id
+
+Returns the details of a spot specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/cookbooks/:cookbook_id
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "Cookbooks": [
+        {
+          "id": 1,
+          "ownerId": 1,
+          "recipeId": 1,
+          "name": "Beef",
+          "userId": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "Recipes": [
+          {
+            "id": 1,
+            "name": "roasted beef",
+            "description": "delicious roasted beef",
+            "instructions": "prepare beef ........ etc",
+            "ingredientId": [2],
+            "type": "High Protein",
+            "serving": 2,
+            "cooktime": 50,
+            "userId" : 1,
+            "createdAt": "2023-05-19 20:39:36",
+            "updatedAt": "2023-05-19 20:39:36",
+          }
+        ]
+       "User": {
+          "id": 1,
+          "firstName": "John",
+          "lastName": "Smith"
+       },
+    }
+    ```
+
+* Error response: Couldn't find a cookbook with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Cookbook couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a cookbook
+
+Create and returns a new cookbook.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/cookbooks
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "name": "Simple dinner",
+    }
+    ```
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "Cookbooks": [
+        {
+          "id": 1,
+          "ownerId": 1,
+          "name": "Simple dinner",
+          "userId": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "Name is required",
+      ]
+    }
+    ```
+
+### Edit a cookbook
+
+Updates and returns an existing cookbook.
+
+* Require Authentication: true
+* Require proper authorization: Cookbook must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/cookbooks/:cookbooks
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+        "name": "Desserts",
+    }
+    ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "Cookbooks": [
+        {
+          "id": 3,
+          "ownerId": 1,
+          "name": "Desserts",
+          "userId": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": [
+        "Name is required",
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a cookbook with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Cookbook couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a cookbook
+
+Deletes an existing cookbook.
+
+* Require Authentication: true
+* Require proper authorization: cookbook must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/cookbooks/:cookbook_id
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a cookbook with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "cookbook couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## REVIEWS
+
+### Get all Reviews of the Current User
+
+Returns all the reviews written by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/reviews/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "recipeId": 1,
+          "review": "This is a good recipe!",
+          "stars": 5,
+          "createdAt": "2023-03-19 20:39:36",
+          "updatedAt": "2023-03-19 20:39:36" ,
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "Recipes": [
+          {
+            "id": 1,
+            "name": "roasted beef",
+            "description": "delicious roasted beef",
+            "instructions": "prepare beef ........ etc",
+            "ingredientId": [2],
+            "type": "High Protein",
+            "serving": 2,
+            "cooktime": 50,
+            "userId" : 1,
+        }
+      ]
+    }
+    ```
+
+### Get all Reviews by a recipe's id
+
+Returns all the reviews that belong to a recipe specified by id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/recipes/:recipe_id/reviews
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "recipeId": 1,
+          "review": "This is a good recipe!",
+          "stars": 5,
+          "createdAt": "2023-03-19 20:39:36",
+          "updatedAt": "2023-03-19 20:39:36" ,
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "Recipes": [
+          {
+            "id": 1,
+            "name": "roasted beef",
+            "description": "delicious roasted beef",
+            "instructions": "prepare beef ........ etc",
+            "ingredientId": [2],
+            "type": "High Protein",
+            "serving": 2,
+            "cooktime": 50,
+            "userId" : 1,
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a review with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Review for a recipe based on the Spot's id
+
+Create and return a new review for a recipe specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/recipes/:recipe_id/reviews
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "review": "Easy to make",
+      "stars": 4,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "recipeId": 1,
+      "review": "Easy to make",
+      "stars": 4,
+      "createdAt": "2023-03-19 20:39:36",
+      "updatedAt": "2023-03-19 20:39:36" ,
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": [
+        "Review text is required",
+        "Stars must be an integer from 1 to 5",
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a recipe with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Recipe couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Review from the current user already exists for the recipe
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User already has a review for this recipe",
+      "statusCode": 403
+    }
+    ```
+
+### Add an Image to a recipe based on the recipe id
+
+Create and return a new image for a recipe specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Spot must belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/reviews/:review_id/images
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "url": "image url",
+      "imageType": "review",
+      "imageId": 1,
+    }
+    ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url",
+      "imageType": "review",
+      "imageId": 1,
+    }
+    ```
+
+### Edit a Review
+
+Update and return an existing review.
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/reviews/:reviewId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "review": "I like it!",
+      "stars": 5,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "recipeId": 1,
+      "review": "I like it!",
+      "stars": 5,
+      "createdAt": "2023-03-19 20:39:36",
+      "updatedAt": "2023-03-19 20:39:36" ,
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": [
+        "Review text is required",
+        "Stars must be an integer from 1 to 5",
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Review with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Review
+
+Delete an existing review.
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/reviews/:reviewId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Review with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
