@@ -519,7 +519,7 @@ Update and returns an existing ingredient
     }
     ```
 
-## Delete an Ingredient
+### Delete an Ingredient
 
 Delete an existing ingredient
 
