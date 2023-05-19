@@ -1,5 +1,5 @@
 Welcome to the API-Project wiki!
 
-## [API Routes]
+## [API Routes](https://github.com/dcth628/API-Project/wiki/API-Routes)
 
-## [Database Schema]
+## [Database Schema](https://github.com/dcth628/API-Project/wiki/Database-Schema)
