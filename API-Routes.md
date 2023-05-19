@@ -245,7 +245,7 @@ user's information.
     }
     ```
 
-## Ingredients
+## INGREDIENTS
 
 ### Get all ingredients
 
@@ -556,7 +556,41 @@ Delete an existing ingredient
     }
     ```
 
-## Recipes
+### Add an Image to a ingredient based on the ingredient id
+
+Create and return a new image for a ingredient specified by id.
+
+* Require Authentication: true
+* Require proper authorization: ingredient must belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/ingredients/:ingredient_id/images
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "url": "image url",
+      "imageType": "review",
+      "imageId": 1,
+    }
+    ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url",
+      "imageType": "ingredient",
+      "imageId": 1,
+    }
+    ```
+
+## RECIPES
 
 ### Get all Recipes
 
@@ -981,7 +1015,7 @@ Create and return a new image for a recipe specified by id.
       "imageId": 1,
     }
     ```
-## Cookbook
+## COOKBOOK
 
 ### Get all cookbooks owned by the Current User
 
@@ -1436,39 +1470,7 @@ Create and return a new review for a recipe specified by id.
     }
     ```
 
-### Add an Image to a recipe based on the recipe id
 
-Create and return a new image for a recipe specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/reviews/:review_id/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-    ```json
-    {
-      "url": "image url",
-      "imageType": "review",
-      "imageId": 1,
-    }
-    ```
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url",
-      "imageType": "review",
-      "imageId": 1,
-    }
-    ```
 
 ### Edit a Review
 
