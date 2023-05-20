@@ -269,6 +269,7 @@ Return all ingredients
         {
           "id": 1,
           "name": "strawberries",
+          "image_url": "URL",
           "type": "fruit",
           "measurement": "1 oz",
           "calories": "9.1",
@@ -303,6 +304,7 @@ Return all the Ingredients created by current user.
         {
           "id": 1,
           "name": "strawberries",
+          "image_url": "URL",
           "type": "fruit",
           "measurement": "1 oz",
           "calories": 9.1,
@@ -337,6 +339,7 @@ Return the nutrition facts by its id
         {
           "id": 1,
           "name": "strawberries",
+          "image_url": "URL",
           "type": "fruit",
           "measurement": "1 oz",
           "calories": 9.1,
@@ -376,17 +379,14 @@ Create and return an ingredient
   * Body:
     ```json
     {
-      "Ingredients": [
-        {
           "name": "beef tenderloin",
+          "image_url": "URL",
           "type": "protein",
           "measurement": "1 oz",
           "calories": 275,
           "carb": 0,
           "protein": 20,
           "fat": 21,
-        }
-      ]
     }
     ```
 * Successful Response
@@ -400,6 +400,7 @@ Create and return an ingredient
         {
           "id": 2,
           "name": "beef tenderloin",
+          "image_url": "URL",
           "type": "protein",
           "measurement": "1 oz",
           "calories": 275,
@@ -425,6 +426,7 @@ Create and return an ingredient
       "statusCode": 400,
       "errors": [
         "Name is required",
+        "Image URL is required",
         "Type is required",
         "Measurement is required",
         "Calories is required",
@@ -448,17 +450,14 @@ Update and returns an existing ingredient
   * Body:
     ```json
     {
-      "Ingredients": [
-        {
           "name": "beef tenderloin",
+          "image_url": "URL",
           "type": "protein",
           "measurement": "1 oz",
           "calories": 269,
           "carb": 0,
           "protein": 20,
           "fat": 21,
-        }
-      ]
     }
     ```
 * Successful Response
@@ -472,6 +471,7 @@ Update and returns an existing ingredient
         {
           "id": 2,
           "name": "beef tenderloin",
+          "image_url": "URL",
           "type": "protein",
           "measurement": "1 oz",
           "calories": 269,
@@ -497,6 +497,7 @@ Update and returns an existing ingredient
       "statusCode": 400,
       "errors": [
         "Name is required",
+        "Image Url is required",
         "Type is required",
         "Measurement is required",
         "Calories is required",
@@ -556,39 +557,6 @@ Delete an existing ingredient
     }
     ```
 
-### Add an Image to a ingredient based on the ingredient id
-
-Create and return a new image for a ingredient specified by id.
-
-* Require Authentication: true
-* Require proper authorization: ingredient must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/ingredients/:ingredient_id/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-    ```json
-    {
-      "url": "image url",
-      "imageType": "review",
-      "imageId": 1,
-    }
-    ```
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url",
-      "imageType": "ingredient",
-      "imageId": 1,
-    }
-    ```
 
 ## RECIPES
 
