@@ -98,7 +98,7 @@ information.
 
     ```json
     {
-      "credential": "john.smith@gmail.com",
+      "email": "john.smith@gmail.com",
       "password": "secret password"
     }
     ```
@@ -335,7 +335,7 @@ Return the nutrition facts by its id
   * Body:
     ```json
     {
-      "Ingredients": [
+      "Ingredients": 
         {
           "id": 1,
           "name": "strawberries",
@@ -349,7 +349,6 @@ Return the nutrition facts by its id
           "createdAt": "2023-05-19 20:39:36",
           "updatedAt": "2023-05-19 20:39:36",
         }
-      ]
     }
     ```
 
@@ -396,7 +395,7 @@ Create and return an ingredient
   * Body:
     ```json
     {
-      "Ingredients": [
+      "Ingredients": 
         {
           "id": 2,
           "name": "beef tenderloin",
@@ -410,7 +409,6 @@ Create and return an ingredient
           "createdAt": "2023-05-19 20:39:36",
           "updatedAt": "2023-05-19 20:39:36",
         }
-      ]
     }
     ```
 
@@ -467,7 +465,7 @@ Update and returns an existing ingredient
   * Body:
     ```json
     {
-      "Ingredients": [
+      "Ingredients": 
         {
           "id": 2,
           "name": "beef tenderloin",
@@ -481,7 +479,6 @@ Update and returns an existing ingredient
           "createdAt": "2023-05-19 20:39:36",
           "updatedAt": "2023-05-19 20:39:36",
         }
-      ]
     }
     ```
 
@@ -679,7 +676,7 @@ Return the details of a recipe specified by its id.
   * Body:
     ```json
     {
-      "Recipes": [
+      "Recipes": 
         {
           "id": 1,
           "name": "roasted beef",
@@ -712,7 +709,6 @@ Return the details of a recipe specified by its id.
          }
          ]
         }
-      ]
     }
     ```
 * Error response: Couldn't find a recipe with the specified id
@@ -741,7 +737,7 @@ Create and return a new recipe
   * Body:
     ```json
     {
-      "Recipes": [
+      "Recipes": 
         {
           "name": "Air fryer chicken breast ",
           "description": "Healthy chicken breast.....",
@@ -751,7 +747,6 @@ Create and return a new recipe
           "serving": 2,
           "cooktime": 20,
         }
-      ]
     }
     ```
 
@@ -762,7 +757,7 @@ Create and return a new recipe
   * Body:
     ```json
     {
-      "Recipes": [
+      "Recipes": 
         {
           "id": 2,
           "name": "Air fryer chicken breast ",
@@ -790,7 +785,6 @@ Create and return a new recipe
          }
          ]
         }
-      ]
     }
     ```
 
@@ -828,7 +822,7 @@ Edit and return an existing recipe
   * Body:
     ```json
     {
-      "Recipes": [
+      "Recipes": 
         {
           "name": "Air fryer chicken breast ",
           "description": "Healthy chicken breast.....",
@@ -838,7 +832,6 @@ Edit and return an existing recipe
           "serving": 2,
           "cooktime": 22,
         }
-      ]
     }
     ```
 
@@ -849,7 +842,7 @@ Edit and return an existing recipe
   * Body:
     ```json
     {
-      "Recipes": [
+      "Recipes": 
         {
           "id": 2,
           "name": "Air fryer chicken breast ",
@@ -877,7 +870,6 @@ Edit and return an existing recipe
          }
          ]
         }
-      ]
     }
     ```
 
@@ -1002,7 +994,7 @@ Returns all the cookbooks owned (created) by the current user.
   * Body:
     ```json
     {
-      "Cookbooks": [
+      "Cookbooks": 
         {
           "id": 1,
           "ownerId": 1,
@@ -1051,7 +1043,7 @@ Returns the details of a spot specified by its id.
   * Body:
     ```json
     {
-      "Cookbooks": [
+      "Cookbooks": 
         {
           "id": 1,
           "ownerId": 1,
@@ -1120,7 +1112,7 @@ Create and returns a new cookbook.
   * Body:
     ```json
     {
-      "Cookbooks": [
+      "Cookbooks": 
         {
           "id": 1,
           "ownerId": 1,
@@ -1170,7 +1162,7 @@ Updates and returns an existing cookbook.
   * Body:
     ```json
     {
-      "Cookbooks": [
+      "Cookbooks": 
         {
           "id": 3,
           "ownerId": 1,
@@ -1267,7 +1259,7 @@ Returns all the reviews written by the current user.
 
     ```json
     {
-      "Reviews": [
+      "Reviews": 
         {
           "id": 1,
           "userId": 1,
@@ -1293,7 +1285,6 @@ Returns all the reviews written by the current user.
             "cooktime": 50,
             "userId" : 1,
         }
-      ]
     }
     ```
 
@@ -1315,7 +1306,7 @@ Returns all the reviews that belong to a recipe specified by id.
 
     ```json
     {
-      "Reviews": [
+      "Reviews": 
         {
           "id": 1,
           "userId": 1,
@@ -1341,7 +1332,6 @@ Returns all the reviews that belong to a recipe specified by id.
             "cooktime": 50,
             "userId" : 1,
         }
-      ]
     }
     ```
 
