@@ -36,16 +36,11 @@ Tasty Nutrition is a website where you can find your favorite food recipes. Addi
 * Logged in users can edit and delete their review. 
 * All users can see the reviews belong to the recipes.
 
-## 5. Likes 
 
-* Logged in users can like a recipe and review. 
-* Logged in users can unlike a recipe and review.
-* All users can see how many users have liked a recipes and review.
-
-## 6. Search
+## 5. Search
 
 * All users can search for a ingredient, recipe. 
 
-## 7. Bonus Feature
+## 6. Bonus Feature
 
 * USDA food data center API - Users can search for all food's nutrition. What is the process for creating a demo login?
