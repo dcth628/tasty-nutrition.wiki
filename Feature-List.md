@@ -43,4 +43,4 @@ Tasty Nutrition is a website where you can find your favorite food recipes. Addi
 
 ## 6. Bonus Feature
 
-* USDA food data center API - Users can search for all food's nutrition. What is the process for creating a demo login?
+* USDA food data center API - Users can search for all food's nutrition.
